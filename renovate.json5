@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>canoypa/renovate-config", "customManagers:githubActionsVersions"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "patch・digest 更新の自動マージ",
+      "matchUpdateTypes": ["patch", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "ci.yml の action の minor 更新の自動マージ",
+      // CI でしか使わず、配布するバイナリには入らない。新しい版で CI が通れば入れてよい
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/ci.yml"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": true
+    },
+    {
+      "description": "release.yml の更新を自動マージしない",
+      // タグの push でしか動かず、PR の CI で確かめられない
+      "matchFileNames": [".github/workflows/release.yml"],
+      "automerge": false
+    }
+  ]
+}
